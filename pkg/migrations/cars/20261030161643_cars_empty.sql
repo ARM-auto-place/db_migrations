@@ -21,6 +21,8 @@ CREATE TYPE cars.car_steering_wheel AS ENUM (
     'all-wheel'
 );
 
+CREATE TYPE cars.card_status AS ENUM ('active', 'sold','archived');
+
 CREATE TABLE IF NOT EXISTS cars.car (
     id UUID PRIMARY KEY,
     mark TEXT NOT NULL,
@@ -39,11 +41,12 @@ CREATE TABLE IF NOT EXISTS cars.car (
     images JSONB NOT NULL DEFAULT '[]'::jsonb,
     vin VARCHAR(17) NOT NULL UNIQUE,
     kilometre INT,
+    card_status cars.card_status NOT NULL DEFAULT 'active',
 
     CONSTRAINT car_power_positive CHECK (power >= 0),
     CONSTRAINT car_owners_positive CHECK (owners IS NULL OR owners >= 0),
     CONSTRAINT car_year_valid CHECK (build_year BETWEEN 1886 AND 2100),
-    CONSTRAINT car_kilometre_positive CHECK (kilometre IS NULL OR kilometre >= 0)
+    CONSTRAINT car_kilometre_positive CHECK (kilometre IS NULL OR kilometre >= 0)∆
 );
 
 CREATE TABLE IF NOT EXISTS cars.car_price (
@@ -75,6 +78,8 @@ CREATE TABLE IF NOT EXISTS cars.favorite_cars (
 
 CREATE INDEX IF NOT EXISTS idx_favorite_cars_user_id
     ON cars.favorite_cars(user_id);
+
+
 
 -- +goose StatementEnd
 
